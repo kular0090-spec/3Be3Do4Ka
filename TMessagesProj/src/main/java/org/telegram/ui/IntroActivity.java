@@ -109,6 +109,7 @@ public class IntroActivity extends BaseFragment implements NotificationCenter.No
     private TextView startMessagingButton;
     private FrameLayout frameLayout2;
     private FrameLayout frameContainerView;
+    private LoginBackgroundVideo            loginBackgroundVideo;
 
     private RLottieDrawable darkThemeDrawable;
 
