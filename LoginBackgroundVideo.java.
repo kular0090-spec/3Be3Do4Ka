@@ -6,6 +6,7 @@ import android.graphics.Color;
 import android.graphics.SurfaceTexture;
 import android.media.MediaPlayer;
 import android.net.Uri;
+import android.view.Surface;
 import android.view.TextureView;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -16,6 +17,7 @@ public class LoginBackgroundVideo extends FrameLayout {
 
     private TextureView textureView;
     private MediaPlayer mediaPlayer;
+    private Surface videoSurface;
 
     public LoginBackgroundVideo(Context context) {
         super(context);
@@ -62,14 +64,14 @@ public class LoginBackgroundVideo extends FrameLayout {
         );
     }
 
-    private void startVideo(SurfaceTexture surface) {
+    private void startVideo(SurfaceTexture surfaceTexture) {
         releasePlayer();
 
         try {
+            videoSurface = new Surface(surfaceTexture);
             mediaPlayer = new MediaPlayer();
-            mediaPlayer.setSurface(
-                    new android.view.Surface(surface)
-            );
+
+            mediaPlayer.setSurface(videoSurface);
 
             Uri videoUri = Uri.parse(
                     "android.resource://" + getContext().getPackageName()
@@ -102,6 +104,11 @@ public class LoginBackgroundVideo extends FrameLayout {
 
             mediaPlayer.release();
             mediaPlayer = null;
+        }
+
+        if (videoSurface != null) {
+            videoSurface.release();
+            videoSurface = null;
         }
     }
 }
