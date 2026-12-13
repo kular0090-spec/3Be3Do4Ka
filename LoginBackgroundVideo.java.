@@ -18,6 +18,8 @@ public class LoginBackgroundVideo extends FrameLayout {
     private TextureView textureView;
     private MediaPlayer mediaPlayer;
     private Surface videoSurface;
+    private boolean isPrepared = false;
+    private boolean playbackAllowed = true;
 
     public LoginBackgroundVideo(Context context) {
         super(context);
