@@ -454,35 +454,35 @@ frameContainerView.addView(
 
     @SuppressLint("SourceLockedOrientationActivity")
     @Override
-public void onResume() {
-    super.onResume();
+    public void onResume() {
+        super.onResume();
 
-    if (loginBackgroundVideo != null) {
-        loginBackgroundVideo.resumeVideo();
-    }
+        if (loginBackgroundVideo != null) {
+            loginBackgroundVideo.resumeVideo();
+        }
 
-    if (justCreated) {
-                
-     viewPager.setCurrentItem(6);
-                lastPage = 6;
-            } else {
-                viewPager.setCurrentItem(0);
-                lastPage = 0;
-            }
-            justCreated = false;
+        if (justCreated) {
+            viewPager.setCurrentItem(6);
+            lastPage = 6;
+        } else {
+            viewPager.setCurrentItem(0);
+            lastPage = 0;
+        }
+        justCreated = false;
+
         AndroidUtilities.lockOrientation(getParentActivity(), ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
     }
 
     @Override
-public void onPause() {
-    super.onPause();
+    public void onPause() {
+        super.onPause();
 
-    if (loginBackgroundVideo != null) {
-        loginBackgroundVideo.pauseVideo();
+        if (loginBackgroundVideo != null) {
+            loginBackgroundVideo.pauseVideo();
+        }
+
+        AndroidUtilities.unlockOrientation(getParentActivity());
     }
-
-    AndroidUtilities.unlockOrientation(getParentActivity());
-}
 
     @Override
     public boolean hasForceLightStatusBar() {
