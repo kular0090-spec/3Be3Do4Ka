@@ -535,6 +535,10 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     @Override
     public void onFragmentDestroy() {
         super.onFragmentDestroy();
+        if (loginBackgroundVideo != null) {
+            loginBackgroundVideo.releasePlayer();
+            loginBackgroundVideo = null;
+        }
         for (int a = 0; a < views.length; a++) {
             if (views[a] != null) {
                 views[a].onDestroyActivity();
@@ -643,6 +647,14 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         });
         fragmentView = sizeNotifierFrameLayout;
 
+        // Recreate the same video wallpaper behind the phone-number screen.
+        loginBackgroundVideo = new LoginBackgroundVideo(context);
+        sizeNotifierFrameLayout.addView(loginBackgroundVideo, 0, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+        ));
+        sizeNotifierFrameLayout.setBackgroundColor(Color.TRANSPARENT);
+
         ScrollView scrollView = new ScrollView(context) {
             @Override
             public boolean requestChildRectangleOnScreen(View child, Rect rectangle, boolean immediate) {
@@ -653,10 +665,12 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
             }
         };
         scrollView.setFillViewport(true);
+        scrollView.setBackgroundColor(Color.TRANSPARENT);
         sizeNotifierFrameLayout.addView(scrollView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
 
         keyboardLinearLayout = new LinearLayout(context);
         keyboardLinearLayout.setOrientation(LinearLayout.VERTICAL);
+        keyboardLinearLayout.setBackgroundColor(Color.TRANSPARENT);
         scrollView.addView(keyboardLinearLayout, LayoutHelper.createScroll(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT));
 
         statusBarSpacer = new Space(context);
@@ -691,6 +705,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 }
             }
         };
+        slideViewsContainer.setBackgroundColor(Color.TRANSPARENT);
         keyboardLinearLayout.addView(slideViewsContainer, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 0, 1f));
         keyboardView = new CustomPhoneKeyboardView(context);
         keyboardView.setViewToFindFocus(slideViewsContainer);
@@ -8664,19 +8679,6 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         introView = intro;
         startMessagingButton = startButton;
 
-        if (intro instanceof FrameLayout) {
-            FrameLayout container = (FrameLayout) intro;
-
-            for (int i = 0; i < container.getChildCount(); i++) {
-                View child = container.getChildAt(i);
-
-                if (child instanceof LoginBackgroundVideo) {
-                    loginBackgroundVideo = (LoginBackgroundVideo) child;
-                    break;
-                }
-            }
-        }
-
         isAnimatingIntro = true;
         return this;
     }
@@ -8726,7 +8728,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 public void onAnimationEnd(Animator animation) {
                     keyboardLinearLayout.setAlpha(1);
                     startMessagingButton.setVisibility(View.VISIBLE);
-                    ThemeBind.backgroundColor(fragmentView, Theme.key_windowBackgroundWhite);
+                    fragmentView.setBackgroundColor(Color.TRANSPARENT);
                     floatingButton.setButtonVisible(true, false);
 
                     FrameLayout frameLayout = (FrameLayout) fragmentView;
@@ -8780,7 +8782,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     }
 
     private void updateColors() {
-        fragmentView.setBackgroundColor(Theme.getColor(Theme.key_windowBackgroundWhite));
+        fragmentView.setBackgroundColor(loginBackgroundVideo != null
+                ? Color.TRANSPARENT
+                : Theme.getColor(Theme.key_windowBackgroundWhite));
 
         backButtonFilterColor = applyColorFilter(backButtonView, Theme.getColor(Theme.key_windowBackgroundWhiteBlackText), backButtonFilterColor, PorterDuff.Mode.SRC_ATOP);
         backButtonSelectorColor = applySelectorBackground(backButtonView, Theme.getColor(Theme.key_listSelector), backButtonSelectorColor, Theme.RIPPLE_MASK_CIRCLE_20DP);
