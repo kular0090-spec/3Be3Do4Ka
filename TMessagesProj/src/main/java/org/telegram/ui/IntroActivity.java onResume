@@ -454,11 +454,16 @@ frameContainerView.addView(
 
     @SuppressLint("SourceLockedOrientationActivity")
     @Override
-    public void onResume() {
-        super.onResume();
-        if (justCreated) {
-            if (LocaleController.isRTL) {
-                viewPager.setCurrentItem(6);
+public void onResume() {
+    super.onResume();
+
+    if (loginBackgroundVideo != null) {
+        loginBackgroundVideo.resumeVideo();
+    }
+
+    if (justCreated) {
+                
+     viewPager.setCurrentItem(6);
                 lastPage = 6;
             } else {
                 viewPager.setCurrentItem(0);
@@ -470,10 +475,15 @@ frameContainerView.addView(
     }
 
     @Override
-    public void onPause() {
-        super.onPause();
-        AndroidUtilities.unlockOrientation(getParentActivity());
+public void onPause() {
+    super.onPause();
+
+    if (loginBackgroundVideo != null) {
+        loginBackgroundVideo.pauseVideo();
     }
+
+    AndroidUtilities.unlockOrientation(getParentActivity());
+}
 
     @Override
     public boolean hasForceLightStatusBar() {
