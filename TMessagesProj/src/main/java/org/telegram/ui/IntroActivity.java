@@ -470,7 +470,6 @@ public void onResume() {
                 lastPage = 0;
             }
             justCreated = false;
-        }
         AndroidUtilities.lockOrientation(getParentActivity(), ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
     }
 
