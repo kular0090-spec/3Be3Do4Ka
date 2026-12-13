@@ -378,6 +378,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     private FrameLayout slideViewsContainer;
     private View introView;
     private TextView startMessagingButton;
+    private LoginBackgroundVideo loginBackgroundVideo;
 
     private boolean customKeyboardWasVisible = false;
 
@@ -943,6 +944,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     @Override
     public void onPause() {
         super.onPause();
+        if (loginBackgroundVideo != null) {
+            loginBackgroundVideo.pauseVideo();
+        }
         if (newAccount) {
             ConnectionsManager.getInstance(currentAccount).setAppPaused(true, false);
         }
@@ -952,6 +956,9 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     @Override
     public void onResume() {
         super.onResume();
+        if (loginBackgroundVideo != null) {
+            loginBackgroundVideo.resumeVideo();
+        }
         if (newAccount) {
             ConnectionsManager.getInstance(currentAccount).setAppPaused(false, false);
         }
@@ -8654,9 +8661,23 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
     }
 
     public LoginActivity setIntroView(View intro, TextView startButton) {
-        //introView = intro;
-        //startMessagingButton = startButton;
-        //isAnimatingIntro = true;
+        introView = intro;
+        startMessagingButton = startButton;
+
+        if (intro instanceof FrameLayout) {
+            FrameLayout container = (FrameLayout) intro;
+
+            for (int i = 0; i < container.getChildCount(); i++) {
+                View child = container.getChildAt(i);
+
+                if (child instanceof LoginBackgroundVideo) {
+                    loginBackgroundVideo = (LoginBackgroundVideo) child;
+                    break;
+                }
+            }
+        }
+
+        isAnimatingIntro = true;
         return this;
     }
 
